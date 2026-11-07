@@ -32,7 +32,7 @@ export function ConsultForm({ compact = false }: { compact?: boolean }) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const data = Object.fromEntries(fd.entries()) as Record<string, string>;
-    const parsed = schema.safeParse({ ...data, services: compact ? ["General inquiry"] : services, consent: fd.get("consent") === "on", type: data.type ?? "General", role: data.role ?? "Other", location: data.location ?? "N/A" });
+    const parsed = schema.safeParse({ ...data, services: compact ? ["General inquiry"] : services, consent: fd.get("consent") === "on", type: data["type"] ?? "General", role: data["role"] ?? "Other", location: data["location"] ?? "N/A" });
     if (!parsed.success) {
       const errs: Record<string, string> = {};
       parsed.error.issues.forEach((i) => (errs[String(i.path[0])] ??= i.message));

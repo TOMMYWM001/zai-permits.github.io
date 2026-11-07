@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { TESTIMONIALS } from "@/lib/site";
 import heroImg from "@/assets/hero-building.jpg";
 
-export function PageHero({ eyebrow, title, text, image = heroImg }: { eyebrow: string; title: string; text?: string; image?: string }) {
+export function PageHero({ eyebrow, title, text, image = heroImg }: { eyebrow: string; title: string; text?: string; image?: string | undefined }) {
   return (
     <section className="relative overflow-hidden bg-navy-deep">
       <img src={image} alt="" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover opacity-40" />

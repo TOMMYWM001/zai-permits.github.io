@@ -13,8 +13,9 @@ const images = [resImg, siteImg, siteImg, heroImg, teamImg, teamImg, teamImg, si
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
     const i = SERVICES.findIndex((s) => s.slug === params.slug);
-    if (i < 0) throw notFound();
-    return { service: SERVICES[i], index: i };
+    const service = SERVICES[i];
+    if (!service) throw notFound();
+    return { service, index: i };
   },
   head: ({ loaderData }) => ({ meta: loaderData ? [
     { title: `${loaderData.service.title} | Tommy Zai Permit Solutions` },
@@ -29,7 +30,7 @@ function ServicePage() {
   const { service: s, index } = Route.useLoaderData();
   return (
     <>
-      <PageHero eyebrow="Our Services" title={s.title} text={s.intro} image={images[index]} />
+      <PageHero eyebrow="Our Services" title={s.title} text={s.intro} image={images[index] ?? heroImg} />
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-[1fr_320px] lg:px-8">
         <div>
           <SectionHead eyebrow="What We Cover" title={`${s.title} services`} />
