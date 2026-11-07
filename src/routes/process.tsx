@@ -18,7 +18,7 @@ export const Route = createFileRoute("/process")({
       <section className="mx-auto max-w-4xl px-5 py-24 lg:px-8">
         <ol className="relative border-l-2 border-gold/40">
           {PROCESS.map((p, i) => {
-            const Icon = icons[i];
+            const Icon = icons[i] ?? PhoneCall;
             return (
               <li key={p.title} className="relative mb-14 ml-10 animate-fade-up last:mb-0" style={{ animationDelay: `${i * 0.1}s` }}>
                 <span className="absolute -left-[3.6rem] grid h-12 w-12 place-items-center rounded-full bg-primary shadow-gold"><Icon className="h-5 w-5 text-gold" /></span>

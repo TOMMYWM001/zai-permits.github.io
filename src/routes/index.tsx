@@ -73,7 +73,7 @@ function Home() {
           <SectionHead center eyebrow="Our Services" title="Engineering Departments" />
           <div className="mt-14 grid gap-px bg-border md:grid-cols-2 lg:grid-cols-3">
             {SERVICES.slice(0, 6).map((s, i) => {
-              const Icon = icons[i];
+              const Icon = icons[i] ?? Compass;
               return (
                 <Link key={s.slug} to="/services/$slug" params={{ slug: s.slug }} className="group bg-card p-10 transition hover:bg-primary">
                   <Icon className="h-10 w-10 text-gold" />
